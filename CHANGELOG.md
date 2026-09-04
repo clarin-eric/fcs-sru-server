@@ -1,5 +1,16 @@
 # Changelog
 
+# [1.14.0](https://github.com/clarin-eric/fcs-sru-server/releases/tag/SRUServer-1.14.0) - 2026-09-04
+
+- Changes:
+  - Reformat `pom.xml`
+  - Add missing `release` configuration for compiler plugin, pom jar packaging
+  - Add CLARIN nexus repository to pom repositories
+
+- Dependencies:
+  - Bump `org.slf4j` to `2.0.18`
+  - Bump all maven plugin dependencies (pin in `<pluginManagement/>`)
+
 # [1.13.0](https://github.com/clarin-eric/fcs-sru-server/releases/tag/SRUServer-1.13.0) - 2025-04-15
 
 - Changes:
