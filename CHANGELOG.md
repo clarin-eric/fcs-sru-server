@@ -11,6 +11,7 @@ Migrate depdencencies to `jakarta` (bump to `jakarta.servlet-api:6.1.0`). This m
 - Dependencies:
   - Bump `org.slf4j` to `2.0.20`
   - **Breaking**: move from `javax.servlet:javax.servlet-api:4.0.1` to `jakarta.servlet:jakarta.servlet-api:6.1.0`
+  - Bump all maven plugin dependencies
 
 # [1.14.0](https://github.com/clarin-eric/fcs-sru-server/releases/tag/SRUServer-1.14.0) - 2026-09-04
 
