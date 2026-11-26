@@ -16,7 +16,7 @@
  */
 package eu.clarin.sru.server;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 
 public interface SRUAuthenticationInfoProvider {

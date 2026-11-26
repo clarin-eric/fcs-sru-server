@@ -23,8 +23,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletResponse;
 import javax.xml.stream.XMLOutputFactory;
 import javax.xml.stream.XMLStreamException;
 import javax.xml.stream.XMLStreamWriter;
@@ -38,6 +36,8 @@ import eu.clarin.sru.server.SRUServerConfig.IndexInfo;
 import eu.clarin.sru.server.SRUServerConfig.LocalizedString;
 import eu.clarin.sru.server.SRUServerConfig.SchemaInfo;
 import eu.clarin.sru.server.utils.SRUServerServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 
 /**

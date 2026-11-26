@@ -18,10 +18,9 @@ package eu.clarin.sru.server.utils;
 
 import java.util.Map;
 
-import javax.servlet.ServletContext;
-
 import eu.clarin.sru.server.SRUAuthenticationInfoProvider;
 import eu.clarin.sru.server.SRUConfigException;
+import jakarta.servlet.ServletContext;
 
 public interface SRUAuthenticationInfoProviderFactory {
     /**

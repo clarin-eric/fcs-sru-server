@@ -1,5 +1,17 @@
 # Changelog
 
+# [2.0.0](https://github.com/clarin-eric/fcs-sru-server/releases/tag/SRUServer-2.0.0) - 2026-11-26
+
+Migrate depdencencies to `jakarta` (bump to `jakarta.servlet-api:6.1.0`). This moves the minimum Java version to Java 11 due to `jakarta.servlet-api:6.1.0`.
+
+- Changes:
+  - **Breaking**: Move `javax` servlet imports to `jakarta`
+  - **Breaking**: Set Java 11 for `release` in `maven-compiler-plugin` (drop `source`/`target`)
+
+- Dependencies:
+  - Bump `org.slf4j` to `2.0.20`
+  - **Breaking**: move from `javax.servlet:javax.servlet-api:4.0.1` to `jakarta.servlet:jakarta.servlet-api:6.1.0`
+
 # [1.14.0](https://github.com/clarin-eric/fcs-sru-server/releases/tag/SRUServer-1.14.0) - 2026-09-04
 
 - Changes:

@@ -18,9 +18,9 @@ package eu.clarin.sru.server;
 
 import java.util.List;
 
-import javax.servlet.http.HttpServletRequest;
-
 import org.z3950.zing.cql.CQLNode;
+
+import jakarta.servlet.http.HttpServletRequest;
 
 
 /**

@@ -18,8 +18,6 @@ package eu.clarin.sru.server.utils;
 
 import java.util.Map;
 
-import javax.servlet.ServletContext;
-
 import eu.clarin.sru.server.SRUConfigException;
 import eu.clarin.sru.server.SRUDiagnosticList;
 import eu.clarin.sru.server.SRUException;
@@ -31,6 +29,7 @@ import eu.clarin.sru.server.SRUSearchEngine;
 import eu.clarin.sru.server.SRUSearchResultSet;
 import eu.clarin.sru.server.SRUServer;
 import eu.clarin.sru.server.SRUServerConfig;
+import jakarta.servlet.ServletContext;
 
 
 /**
