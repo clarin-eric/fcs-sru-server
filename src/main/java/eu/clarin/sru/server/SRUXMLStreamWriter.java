@@ -99,7 +99,7 @@ final class SRUXMLStreamWriter implements XMLStreamWriter {
             @Override
             public void write(char[] c, int off, int len) throws IOException {
                 if (writingRecord && (recordEscaping == SRURecordXmlEscaping.STRING)) {
-                    for (int i = off; i < len; i++) {
+                    for (int i = off; i < off + len; i++) {
                         this.write(c[i]);
                     }
                 } else {
@@ -110,7 +110,7 @@ final class SRUXMLStreamWriter implements XMLStreamWriter {
             @Override
             public void write(String s, int off, int len) throws IOException {
                 if (writingRecord && (recordEscaping == SRURecordXmlEscaping.STRING)) {
-                    for (int i = off; i < len; i++) {
+                    for (int i = off; i < off + len; i++) {
                         this.write(s.charAt(i));
                     }
                 } else {
@@ -387,12 +387,10 @@ final class SRUXMLStreamWriter implements XMLStreamWriter {
         if (writingRecord) {
             throw new IllegalStateException("was already writing record");
         }
-        xmlwriter.flush();
-        /*
-         *  abuse writeCharacters to force writer to close finish
-         *  any pending start or end elements
-         */
+        // Close the outer recordData start tag and drain buffered writers
+        // before enabling string escaping for the payload.
         xmlwriter.writeCharacters("");
+        xmlwriter.flush();
         writingRecord = true;
     }
 
