@@ -398,11 +398,9 @@ public final class SRUServer {
                     "SRUSearchEngine implementation returned invalid result (null).");
         }
 
-
-        // check, of startRecord position is greater than total record set
-        if ((result.getTotalRecordCount() >= 0) &&
-            (request.getStartRecord() > 1) &&
-            (request.getStartRecord() > result.getTotalRecordCount())) {
+        final int total = result.getTotalRecordCount();
+        if ((total >= 0) && (request.getStartRecord() > 1) &&
+                (request.getStartRecord() > total)) {
             throw new SRUException(
                     SRUConstants.SRU_FIRST_RECORD_POSITION_OUT_OF_RANGE);
         }
@@ -419,10 +417,19 @@ public final class SRUServer {
 
             beginResponse(out, ns, request);
 
-            // numberOfRecords
+            // An unknown total (-1) cannot be serialized as numberOfRecords.
+            // A non-empty page proves that at least its last position exists.
+            long position = (request.getStartRecord() > 0)
+                    ? request.getStartRecord() : 1;
+            final int count = result.getRecordCount();
+            final long numberOfRecords;
+            if (total >= 0) {
+                numberOfRecords = total;
+            } else {
+                numberOfRecords = (count > 0) ? position + count - 1 : 0;
+            }
             out.writeStartElement(ns.getResponseNS(), "numberOfRecords");
-            out.writeCharacters(
-                    Integer.toString(result.getTotalRecordCount()));
+            out.writeCharacters(Long.toString(numberOfRecords));
             out.writeEndElement(); // "numberOfRecords" element
 
             // resultSetId
@@ -441,10 +448,8 @@ public final class SRUServer {
                 out.writeEndElement(); // "resultSetIdleTime" element
             }
 
-            int position = (request.getStartRecord() > 0)
-                    ? request.getStartRecord() : 1;
-            if (result.getRecordCount() > 0) {
-                final int maxPositionOffset =
+            if (count > 0) {
+                final long maxPositionOffset =
                         (request.getMaximumRecords() != -1)
                         ? (position + request.getMaximumRecords() - 1)
                         : -1;
@@ -533,7 +538,7 @@ public final class SRUServer {
 
                         out.writeStartElement(ns.getResponseNS(),
                                 "recordPosition");
-                        out.writeCharacters(Integer.toString(position));
+                        out.writeCharacters(Long.toString(position));
                         out.writeEndElement(); // "recordPosition" element
 
                         if (result.hasExtraRecordData()) {
@@ -557,9 +562,9 @@ public final class SRUServer {
             }
 
             // nextRecordPosition
-            if (position <= result.getTotalRecordCount()) {
+            if (position <= total) {
                 out.writeStartElement(ns.getResponseNS(), "nextRecordPosition");
-                out.writeCharacters(Integer.toString(position));
+                out.writeCharacters(Long.toString(position));
                 out.writeEndElement();
             }
 
@@ -591,8 +596,13 @@ public final class SRUServer {
                 }
 
                 // resultCountPrecision
-                final SRUResultCountPrecision precision =
-                        result.getResultCountPrecision();
+                final SRUResultCountPrecision precision;
+                if (total < 0) {
+                    precision = (count > 0) ? SRUResultCountPrecision.MINIMUM
+                            : SRUResultCountPrecision.UNKNOWN;
+                } else {
+                    precision = result.getResultCountPrecision();
+                }
                 if (precision != null) {
                     out.writeStartElement(ns.getResponseNS(), "resultCountPrecision");
                     switch (precision) {

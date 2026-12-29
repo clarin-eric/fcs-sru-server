@@ -57,8 +57,11 @@ public abstract class SRUSearchResultSet extends SRUAbstractResult {
 
     /**
      * The number of records matched by the query. If the query fails this must
-     * be 0. If the search engine cannot determine the total number of matched
-     * by a query, it must return -1.
+     * be 0. If the search engine cannot determine the total, it must return
+     * -1. In that case the server reports the position of the last record
+     * on this page as a lower bound, or 0 for an empty page. For SRU 2.0
+     * the corresponding precision is {@link SRUResultCountPrecision#MINIMUM}
+     * or {@link SRUResultCountPrecision#UNKNOWN}, respectively.
      *
      * @return the total number of results or 0 if the query failed or -1 if the
      *         search engine cannot determine the total number of results
