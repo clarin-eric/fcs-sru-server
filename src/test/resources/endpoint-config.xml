@@ -1,0 +1,12 @@
+<endpoint-config xmlns="http://www.clarin.eu/sru-server/1.0/">
+  <databaseInfo><title xml:lang="en">Books</title></databaseInfo>
+  <indexInfo>
+    <set name="cql" identifier="info:srw/cql-context-set/1/cql-v1.2"/>
+    <index search="true" scan="false" sort="false">
+      <map><name set="cql">serverChoice</name></map>
+    </index>
+  </indexInfo>
+  <schemaInfo>
+    <schema name="dc" identifier="info:srw/schema/1/dc-v1.1" retrieve="true" sort="false"/>
+  </schemaInfo>
+</endpoint-config>
